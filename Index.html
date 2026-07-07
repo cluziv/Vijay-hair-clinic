@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay Hair Transplant Center | FUE Hair &amp; Beard Restoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1115;
+    --charcoal:#171B21;
+    --charcoal-2:#1F242C;
+    --bone:#F5F1EA;
+    --copper:#C17A4D;
+    --gold:#D9A25D;
+    --ash:#9198A1;
+    --ash-dim:#6b7178;
+    --line: rgba(255,255,255,0.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  h1,h2,h3,.serif{font-family:'Instrument Serif',serif; font-weight:400;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--gold);}
+  section{position:relative;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(14,17,21,0.75); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1160px; margin:0 auto;}
+  .logo{font-family:'Instrument Serif',serif; font-size:22px; letter-spacing:0.01em;}
+  .logo span{color:var(--gold); font-style:italic;}
+  .nav-links{display:flex; gap:32px; font-size:14px; font-weight:600; color:var(--ash);}
+  .nav-links a:hover{color:var(--bone);}
+  .nav-cta{
+    background:var(--gold); color:var(--ink); padding:10px 20px; border-radius:2px;
+    font-size:13px; font-weight:700; letter-spacing:0.03em;
+  }
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding:140px 0 80px;
+    position:relative;
+  }
+  #density-canvas{
+    position:absolute; inset:0; width:100%; height:100%; opacity:0.55;
+  }
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.7fr; gap:60px; align-items:end;}
+  .hero-title{font-size:clamp(42px,7vw,84px); line-height:1.02; letter-spacing:-0.01em;}
+  .hero-title em{color:var(--copper); font-style:italic;}
+  .hero-sub{color:var(--ash); font-size:17px; line-height:1.6; max-width:480px; margin-top:24px;}
+  .hero-ctas{display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold); color:var(--ink); padding:16px 30px; font-weight:700;
+    font-size:14px; letter-spacing:0.02em; border-radius:2px; transition:transform .2s ease, background .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:#e5b276;}
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--bone); padding:16px 30px; font-size:14px;
+    font-weight:600; border-radius:2px; transition:border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); background:rgba(217,162,93,0.06);}
+  .hero-stats{
+    border-left:1px solid var(--line); padding-left:32px; display:flex; flex-direction:column; gap:26px;
+  }
+  .stat-num{font-family:'Instrument Serif',serif; font-size:44px; color:var(--gold); line-height:1;}
+  .stat-label{font-size:12px; color:var(--ash-dim); letter-spacing:0.05em; text-transform:uppercase; margin-top:6px;}
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-stats{border-left:none; padding-left:0; flex-direction:row; flex-wrap:wrap; gap:32px; border-top:1px solid var(--line); padding-top:24px;}
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 0; background:var(--charcoal);
+  }
+  .trust-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ash); letter-spacing:0.02em;}
+  .trust-row b{color:var(--bone);}
+
+  /* ---------- SERVICES ---------- */
+  .services{padding:110px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(32px,4.5vw,52px); margin-top:14px; line-height:1.08;}
+  .service-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:800px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--charcoal); border:1px solid var(--line); padding:44px 36px; border-radius:3px;
+    position:relative; overflow:hidden; transition:border-color .25s ease;
+  }
+  .service-card:hover{border-color:rgba(217,162,93,0.4);}
+  .service-tag{font-size:12px; color:var(--copper); letter-spacing:0.12em; text-transform:uppercase; font-weight:700;}
+  .service-card h3{font-size:32px; margin:14px 0 16px;}
+  .service-card p{color:var(--ash); font-size:15px; line-height:1.7; margin-bottom:22px;}
+  .service-list{list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:24px;}
+  .service-list li{font-size:14px; color:var(--bone); display:flex; gap:10px; align-items:baseline;}
+  .service-list li::before{content:'—'; color:var(--gold);}
+  .service-link{font-size:14px; font-weight:700; color:var(--gold); border-bottom:1px solid var(--copper); padding-bottom:2px;}
+
+  /* ---------- TIMELINE (growth) ---------- */
+  .timeline-section{padding:110px 0; background:var(--charcoal); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .timeline{display:flex; justify-content:space-between; position:relative; margin-top:70px; padding:0 4px;}
+  .timeline::before{content:''; position:absolute; top:16px; left:0; right:0; height:1px; background:var(--line);}
+  .t-node{flex:1; text-align:center; position:relative;}
+  .t-dot{
+    width:10px; height:10px; border-radius:50%; background:var(--ink); border:2px solid var(--gold);
+    margin:0 auto 22px; position:relative; z-index:2; transition:transform .3s ease;
+  }
+  .t-node.active .t-dot{background:var(--gold); transform:scale(1.3);}
+  .t-month{font-size:12px; color:var(--ash-dim); letter-spacing:0.08em;}
+  .t-label{font-family:'Instrument Serif',serif; font-size:20px; margin-top:8px; color:var(--bone);}
+  .t-desc{font-size:12.5px; color:var(--ash); margin-top:6px; max-width:130px; margin-inline:auto; line-height:1.5;}
+  @media (max-width:760px){
+    .timeline{flex-direction:column; gap:28px; align-items:flex-start;}
+    .timeline::before{display:none;}
+    .t-node{display:flex; align-items:flex-start; gap:16px; text-align:left;}
+    .t-dot{margin:4px 0 0;}
+    .t-desc{margin-inline:0;}
+  }
+
+  /* ---------- DOCTOR ---------- */
+  .doctor{padding:110px 0; display:grid; grid-template-columns:0.55fr 1fr; gap:60px; align-items:center;}
+  @media (max-width:800px){.doctor{grid-template-columns:1fr;}}
+  .doctor-photo{
+    aspect-ratio:4/5; background:linear-gradient(160deg,var(--charcoal-2),var(--ink));
+    border:1px solid var(--line); border-radius:3px; display:flex; align-items:center; justify-content:center;
+    color:var(--ash-dim); font-size:13px; letter-spacing:0.05em; text-align:center; padding:20px;
+  }
+  .doctor h3{font-size:38px; margin:16px 0 4px;}
+  .doctor .cred{color:var(--copper); font-size:14px; font-weight:600; letter-spacing:0.02em; margin-bottom:20px;}
+  .doctor p{color:var(--ash); line-height:1.75; font-size:15px; max-width:520px;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{padding:110px 0; background:var(--charcoal); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .t-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:50px;}
+  @media (max-width:900px){.t-grid{grid-template-columns:1fr;}}
+  .t-card{background:var(--ink); border:1px solid var(--line); padding:32px 28px; border-radius:3px;}
+  .t-quote{font-size:15px; line-height:1.7; color:var(--bone); margin-bottom:20px;}
+  .t-name{font-size:13px; font-weight:700;}
+  .t-role{font-size:12px; color:var(--ash-dim);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:110px 0;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  @media (max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .info-card{background:var(--charcoal); border:1px solid var(--line); padding:36px; border-radius:3px; margin-bottom:18px;}
+  .info-label{font-size:12px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; font-weight:700; margin-bottom:10px;}
+  .info-val{font-size:17px; line-height:1.6;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  input,textarea{
+    background:var(--charcoal); border:1px solid var(--line); color:var(--bone); padding:16px;
+    font-family:'Manrope',sans-serif; font-size:14px; border-radius:2px;
+  }
+  input:focus,textarea:focus{border-color:var(--gold); outline:none;}
+  label{font-size:12px; color:var(--ash-dim); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:-8px;}
+  .hp{position:absolute; left:-9999px; opacity:0; height:0; width:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:40px 0; text-align:center; color:var(--ash-dim); font-size:13px;}
+
+  /* ---------- STICKY CTAs ---------- */
+  .sticky-cta{
+    position:fixed; bottom:22px; right:22px; z-index:200; display:flex; flex-direction:column; gap:12px;
+  }
+  .fab{
+    width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4); transition:transform .2s ease;
+  }
+  .fab:hover{transform:scale(1.08);}
+  .fab-whatsapp{background:#25D366; color:#fff;}
+  .fab-call{background:var(--gold); color:var(--ink);}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Vijay <span>Hair</span> Transplant</div>
+    <div class="nav-links">
+      <a href="#services">Procedures</a>
+      <a href="#timeline">Results Timeline</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="density-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">FUE Hair &amp; Beard Restoration · Pandavarmangalam</div>
+      <h1 class="hero-title">Density is not<br><em>luck.</em><br>It's engineered.</h1>
+      <p class="hero-sub">Vijay Hair Transplant Center performs precision FUE hair and beard transplants — graft by graft, mapped to your natural growth pattern. No shortcuts, no overselling.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/916380541580" class="btn-primary">Get Free Consultation →</a>
+        <a href="#services" class="btn-ghost">See Procedures</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">98%*</div>
+        <div class="stat-label">Graft survival rate</div>
+      </div>
+      <div>
+        <div class="stat-num">1200+*</div>
+        <div class="stat-label">Procedures performed</div>
+      </div>
+      <div>
+        <div class="stat-num">12+*</div>
+        <div class="stat-label">Years in hair restoration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap trust-row">
+    <span><b>Open Today:</b> 9:00 AM – 9:00 PM</span>
+    <span><b>Location:</b> Pandavarmangalam, Tamil Nadu 628501</span>
+    <span><b>Call:</b> +91 63805 41580</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Procedures</div>
+      <h2>Two disciplines.<br>One standard of precision.</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-tag">Hair Restoration</div>
+        <h3>FUE Hair Transplant</h3>
+        <p>Follicular Unit Extraction restores your hairline using your own donor grafts — no linear scarring, natural density, permanent results.</p>
+        <ul class="service-list">
+          <li>Follicle-by-follicle graft mapping</li>
+          <li>Minimally invasive, no stitches</li>
+          <li>Natural hairline design consultation</li>
+          <li>Same-day discharge</li>
+        </ul>
+        <a href="https://wa.me/916380541580" class="service-link">Ask about hair transplant →</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-tag">Beard Restoration</div>
+        <h3>Beard Transplant</h3>
+        <p>Patchy, thin, or asymmetric beard growth corrected with precision grafting — built to match your natural beard direction and texture.</p>
+        <ul class="service-list">
+          <li>Density correction for patchy zones</li>
+          <li>Jawline &amp; density-matched design</li>
+          <li>Minimal downtime</li>
+          <li>Permanent, natural-growing results</li>
+        </ul>
+        <a href="https://wa.me/916380541580" class="service-link">Ask about beard transplant →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section" id="timeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What To Expect</div>
+      <h2>Your growth, month by month.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-node active"><div class="t-dot"></div><div class="t-month">Day 0</div><div class="t-label">Procedure</div><div class="t-desc">Grafts placed and mapped to your natural pattern.</div></div>
+      <div class="t-node"><div class="t-dot"></div><div class="t-month">Month 3</div><div class="t-label">Shedding Ends</div><div class="t-desc">Initial shed phase completes; follicles settle in.</div></div>
+      <div class="t-node"><div class="t-dot"></div><div class="t-month">Month 6</div><div class="t-label">New Growth</div><div class="t-desc">Visible new hair begins to emerge and thicken.</div></div>
+      <div class="t-node"><div class="t-dot"></div><div class="t-month">Month 9</div><div class="t-label">Density Builds</div><div class="t-desc">Texture and density continue maturing.</div></div>
+      <div class="t-node"><div class="t-dot"></div><div class="t-month">Month 12</div><div class="t-label">Full Result</div><div class="t-desc">Final density and natural styling achieved.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="doctor" id="doctor">
+  <div class="wrap" style="display:grid; grid-template-columns:0.55fr 1fr; gap:60px; align-items:center;">
+    <div class="doctor-photo reveal">Doctor photo<br>placeholder*</div>
+    <div class="reveal">
+      <div class="eyebrow">Lead Surgeon</div>
+      <h3>Dr. [Name]*</h3>
+      <div class="cred">MS Dermatology · 12+ years in hair restoration*</div>
+      <p>Every procedure at Vijay Hair Transplant Center is led with a focus on natural hairline design and long-term graft survival — not volume-based, assembly-line transplants. Consultations are done directly with the doctor, not a sales team.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Patient Results</div>
+      <h2>Real people. Real density.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-quote">"Placeholder testimonial — replace with a real patient quote before launch."*</div>
+        <div class="t-name">Patient Name*</div>
+        <div class="t-role">FUE Hair Transplant</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote">"Placeholder testimonial — replace with a real patient quote before launch."*</div>
+        <div class="t-name">Patient Name*</div>
+        <div class="t-role">Beard Transplant</div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote">"Placeholder testimonial — replace with a real patient quote before launch."*</div>
+        <div class="t-name">Patient Name*</div>
+        <div class="t-role">FUE Hair Transplant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Visit / Contact</div>
+      <h2 style="font-size:clamp(28px,4vw,42px); margin:14px 0 30px;">Book your consultation.</h2>
+      <div class="info-card">
+        <div class="info-label">Address</div>
+        <div class="info-val">424A17/5, Shanmugashigamani Nagar,<br>Pallakku Road, Shanmugasigamani Nagar,<br>Pandavarmangalam, Tamil Nadu 628501</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Phone / WhatsApp</div>
+        <div class="info-val"><a href="tel:+916380541580">+91 63805 41580</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Hours</div>
+        <div class="info-val">9:00 AM – 9:00 PM, Daily</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <form name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="consultation">
+        <p class="hp"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required>
+        <label>Procedure Interested In</label>
+        <input type="text" name="procedure" placeholder="Hair Transplant / Beard Transplant">
+        <label>Message</label>
+        <textarea name="message" rows="4" placeholder="Tell us about your concern..."></textarea>
+        <button type="submit" class="btn-primary" style="border:none; cursor:pointer; margin-top:6px;">Request Consultation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 Vijay Hair Transplant Center · Pandavarmangalam, Tamil Nadu · *Placeholder figures for demo purposes
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://wa.me/916380541580" class="fab fab-whatsapp" aria-label="Chat on WhatsApp" title="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4C7.6 4 4 7.6 4 12.05c0 1.5.4 2.9 1.1 4.1L4 20l3.95-1.05a8 8 0 0 0 4.1 1.1c4.45 0 8.05-3.6 8.05-8.05a7.85 7.85 0 0 0-2.5-5.68zM12.05 18.5c-1.25 0-2.4-.35-3.4-.95l-.25-.15-2.3.6.6-2.25-.15-.25a6.5 6.5 0 0 1-1-3.45c0-3.6 2.9-6.5 6.5-6.5 1.75 0 3.35.7 4.55 1.9a6.4 6.4 0 0 1 1.9 4.6c0 3.6-2.95 6.45-6.45 6.45zm3.55-4.85c-.2-.1-1.15-.55-1.35-.65-.2-.05-.35-.1-.5.1-.15.2-.55.65-.7.8-.1.15-.25.15-.45.05-.65-.3-1.3-.7-1.85-1.2-.5-.5-.9-1.05-1.25-1.65-.1-.2 0-.35.1-.45.15-.15.3-.35.45-.5.15-.15.2-.3.05-.5-.1-.2-.5-1.2-.7-1.6-.15-.35-.3-.3-.45-.3h-.4c-.15 0-.35.05-.55.25-.2.25-.8.75-.8 1.85s.85 2.15 1 2.3c.15.2 1.65 2.55 4.05 3.45 2 .75 2 .5 2.35.45.35-.05 1.15-.45 1.3-.9.15-.45.15-.85.1-.9-.05-.1-.2-.15-.4-.25z"/></svg>
+  </a>
+  <a href="tel:+916380541580" class="fab fab-call" aria-label="Call the clinic" title="Call">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.25a2 2 0 0 1 2.11-.45c.74.32 1.53.55 2.34.68A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+</div>
+
+<script>
+// Scroll-triggered reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// Timeline active node on scroll
+const nodes = document.querySelectorAll('.t-node');
+const tio = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('active'); } });
+},{threshold:0.6});
+nodes.forEach(n=>tio.observe(n));
+
+// Density canvas — dot grid that fills in progressively (graft density visual)
+(function(){
+  const canvas = document.getElementById('density-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, dots = [];
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+    buildDots();
+  }
+  function buildDots(){
+    dots = [];
+    const spacing = 34 * devicePixelRatio;
+    const cols = Math.ceil(w / spacing);
+    const rows = Math.ceil(h / spacing);
+    for(let i=0;i<cols;i++){
+      for(let j=0;j<rows;j++){
+        const cx = i*spacing + (j%2===0?0:spacing/2);
+        const cy = j*spacing;
+        const distFromCenter = Math.hypot(cx - w*0.72, cy - h*0.45);
+        const density = Math.max(0, 1 - distFromCenter/(w*0.6));
+        dots.push({x:cx, y:cy, base:density, phase:Math.random()*Math.PI*2});
+      }
+    }
+  }
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    t += prefersReduced ? 0 : 0.008;
+    for(const d of dots){
+      const flicker = prefersReduced ? 0 : Math.sin(t + d.phase)*0.08;
+      const alpha = Math.min(0.85, Math.max(0, d.base + flicker));
+      if(alpha < 0.04) continue;
+      const r = 1.1 * devicePixelRatio + d.base*1.4*devicePixelRatio;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(217,162,93,${alpha})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+</script>
+
+</body>
+</html>
